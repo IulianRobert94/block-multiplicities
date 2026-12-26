@@ -1,0 +1,13 @@
+name = "PrimeMultiplicity"
+version = "1.0.0"
+defaultTargets = ["HighPowers"]
+allowNonModules = true
+
+[[require]]
+name = "ShortBlocks"
+git = "https://github.com/IulianRobert94/growing-radicals.git"
+rev = "aea6ffbe8d6de23a9d1341a77de5df9f4bcaf237"
+
+[[lean_lib]]
+name = "HighPowers"
+roots = ["BlockWitness", "BlockWeight", "BlockControl", "BlockPrimes", "SharpRadical", "RadicalSharpness", "HighPowers"]

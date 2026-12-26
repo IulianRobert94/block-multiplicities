@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Prime multiplicities in products of long integer blocks},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime multiplicities in long blocks}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\divi}{div}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Jac}{Jac}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ol}{\overline}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Prime multiplicities in products of long integer blocks\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+
+\noindent\textbf{Abstract.}
+Fix a positive integer $r$ and take $r$ blocks of consecutive positive
+integers, with maximum length $K$. Write $Z$ for the product of primes
+larger than $K/2$ that occur in the total product with multiplicity
+between $1$ and $r$. We prove $\log Z\ge(1/2-o(1))K$ as the shortest
+length tends to infinity, uniformly in the endpoints. The blocks may
+overlap. The constant $1/2$ is optimal even for disjoint blocks.
+This settles the range of exponents greater than $r$ in Erd\H os problem
+930. For two blocks this leaves the square case. We combine a bound on
+powerful parts of short blocks, Kummer's carry formula and the prime
+number theorem. The results are verified in Lean.
+
+\section{Statement}
+
+Erd\H os \cite[p.~28, display (9)]{E} asked whether, for each fixed $r$,
+the product of $r$ disjoint sufficiently long blocks of positive integers
+must fail to be a perfect power. See also problem 930 in \cite{B}.
+For a single block the question is a theorem of Erd\H os and
+Selfridge \cite{ES}. We prove a uniform assertion for high exponents.
+Throughout, $\nu_p$ is the usual prime multiplicity and all logarithms
+are natural.
+
+Consider $r$ blocks
+\[
+ I_i=(s_i,M_i]\cap\Z,\qquad M_i=s_i+d_i,\qquad s_i\ge0,\quad d_i\ge1,
+ \qquad 1\le i\le r
+\]
+with integral parameters. Put
+\[
+ K=\max_i d_i,\qquad P=\prod_{i=1}^{r}\prod_{t\in I_i}t,\qquad
+ Z=\prod_{\substack{p>K/2\\1\le\nu_p(P)\le r}}p.
+\]
+There is no restriction on the relative positions of the intervals.
+An entry common to several blocks is counted once for each occurrence.
+
+\begin{theorem}\label{t}
+Let $r\ge1$ be fixed.
+\begin{enumerate}
+\item For every $\varepsilon>0$, if $\min_i d_i$ is sufficiently large in
+terms of $r,\varepsilon$, then $\log Z>(1/2-\varepsilon)K$.
+\item Conversely, for any fixed $L\ge1$, $\varepsilon>0$ and all
+sufficiently large $K$, some disjoint blocks with $\min_i d_i\ge L$
+and maximum length $K$ have $\log Z<(1/2+\varepsilon)K$.
+\item If $d_i\ge256r$ for each $i$ and $K$ is sufficiently large in
+terms of $r$, then $\log Z>K/5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c}
+Under the length conditions in part 3, some prime $p>K/2$ occurs in $P$
+with multiplicity between $1$ and $r$. Thus $P$ cannot be an $e$th power
+for any integer $e>r$. In particular two sufficiently long blocks have
+product distinct from every perfect power of exponent at least three.
+\end{corollary}
+
+Indeed each positive multiplicity of an $e$th power is at least $e$.
+Allowing coincident blocks makes the endpoint $r$ sharp, by repeating
+the same block $r$ times. For disjoint blocks and $r\ge2$ the range
+$2\le e\le r$ remains beyond this argument. In particular it leaves open
+the case $r=e=2$ singled out by Erd\H os. Ska\l ba \cite{Sk}
+constructs perfect powers for fixed block length and exponent by varying
+the number of disjoint blocks. The quantifier fixing $r$ is essential here.
+
+\section{The powerful part}
+
+For a positive integer $t$, define $Q(t)=\prod_{\nu_p(t)\ge2}p^{\nu_p(t)}$.
+We need just the following consequence of the fixed-length bound in
+Erd\H os problem 367(i), see \cite{A,L,H}.
+
+\begin{lemma}\label{short}
+For any fixed $L\ge1$ and all sufficiently large $s$,
+\[
+ \sum_{s<t\le s+L}\log Q(t)\le 3\log(s+1).
+\]
+\end{lemma}
+\begin{proof}
+The bound $\prod_{s<t\le s+L}Q(t)\le(s+1)^{2+o(1)}$ for fixed $L$ gives
+this immediately. The formal proof uses
+\texttt{Erdos367.erdos\_367.parts.i} from \cite{A}, whose dependencies
+include the theorem on short logarithmic tangent vectors from \cite{S}.
+\end{proof}
+
+Fix $L>12r$, suppose $d_i\ge L$ for all $i$ and take $K$ sufficiently large in terms of $L$. Put
+\[
+ {\cal F}=\{i:4M_i>K^2\},\qquad
+ B=\prod_{i\in{\cal F}}\prod_{t\in I_i}Q(t),\qquad W=BZ,\qquad w=\log W.
+\]
+For $i\in{\cal F}$ we have $s_i=M_i-d_i>K^2/4-K$, so Lemma~\ref{short}
+applies at every starting point in the block. Partition $I_i$ into
+consecutive intervals of length $L$, extending the final one to the
+right if necessary. The first integer of each interval is at most $M_i$,
+and there are at most $d_i/L+1\le 2d_i/L$ intervals. Thus
+\begin{equation}\label{up}
+ L\log B\le6\sum_{i\in{\cal F}}d_i\log M_i .
+\end{equation}
+
+\begin{lemma}\label{capture}
+Let $p>K/2$ be a prime dividing $P$. If for each $i$ either $d_i\le p$
+or $M_i<2p$, then $p\mid W$.
+\end{lemma}
+\begin{proof}
+If $\nu_p(P)\le r$, then $p\mid Z$. Otherwise there is at most one
+multiple of $p$ in each block, so some entry $t$
+is divisible by $p^2$, even when the blocks overlap. Its endpoint $M_i$
+satisfies $M_i\ge p^2>K^2/4$, so $Q(t)$ occurs in $B$.
+\end{proof}
+
+\section{The binomial coefficients}
+
+Write $U=\operatorname{lcm}(1,\ldots,K)$. We claim that simultaneously
+for every $i$,
+\begin{equation}\label{div}
+                       \binom{M_i}{d_i}\ \mid\ U^3W.
+\end{equation}
+Fix $i$ and write $M=M_i$, $d=d_i$, $s=M-d$. If
+$v=\nu_p\binom Md>0$, then
+\begin{equation}\label{witness}
+                   p^v\mid t\quad\text{for some }s<t\le M.
+\end{equation}
+Indeed, by the carry formula $v$ is the number of positive $j$ for which
+$(d\bmod p^j)+(s\bmod p^j)\ge p^j$. The largest such $j$ is at least
+$v$. The first multiple of $p^j$ strictly after $s$ is at most $s+d$.
+
+For $p>K$ and $v=1$, apply Lemma~\ref{capture}. If $p>K$ and $v\ge2$,
+the witness in \eqref{witness} is larger than $K^2$, so $p^v\mid B$.
+For $p\le K$ put $h=\lfloor\log_p K\rfloor=\nu_p(U)\ge1$.
+If $v>3h$ then $v\ge 2(h+1)$, whence $p^v>K^2$ and again $p^v\mid B$.
+Otherwise $p^v\mid U^3$. This proves \eqref{div}.
+
+The prime number theorem gives $3\log U\le4K$ for large $K$. Since
+$\binom Md\ge (M/d)^d$ by taking the product of $(M-j)/(d-j)$ for
+$0\le j<d$, we obtain
+\begin{equation}\label{estimate}
+                 d_i\log M_i\le d_i\log K+4K+w.
+\end{equation}
+For $i\in{\cal F}$ we have $2\log K<\log M_i+2$. Substitution in
+\eqref{estimate} yields $d_i\log M_i\le10K+2w$. Hence \eqref{up} gives
+\[
+  L\log B\le 60rK+12rw,\qquad L\log Z\ge(L-12r)w-60rK.
+\]
+
+\section{A final interval of primes}
+
+We claim that for any fixed $\delta>0$ and all sufficiently large $K$,
+\begin{equation}\label{w}
+                          w>(1/2-\delta)K.
+\end{equation}
+We may assume $w\le K/2$. Take $M=M_j$ maximal among endpoints with
+$d_j\ge K/2$. Such blocks exist and $M\ge K$ since a block of length
+$K$ is among them. By \eqref{estimate},
+$\log(M/K)\le (4K+w)/d_j\le 10$, so $M\le e^{10}K$.
+For any prime $M-K/2<p\le M$ we have $p\in I_j$ and $p>K/2$.
+Each block of length less than $K/2$ has length less than $p$, and
+all other blocks end at or below $M<2p$. By Lemma~\ref{capture},
+$p\mid W$. With $\theta(x)=\sum_{p\le x}\log p$ this gives
+\[
+                  \theta(M)-\theta(M-K/2)\le w.
+\]
+But $\theta(x)=x+o(x)$, with both error terms $o(K)$ uniformly for
+$K\le M\le e^{10}K$. This proves \eqref{w}.
+
+Combining the two estimates gives the quantitative bound
+\begin{equation}\label{scale}
+ \log Z>\left(\frac12-\delta-\frac{(66-12\delta)r}{L}\right)K.
+\end{equation}
+For part 1 take $\delta=\varepsilon/2$ and $L>\max(12r,132r/\varepsilon)$.
+The threshold for the minimum length can be enlarged to absorb the
+lower bound on $K$ required for this choice of $L$. For part 3 take
+$\delta=1/32$ and $L=256r$.
+
+For part 2 use the first $r-1$ adjacent blocks of length $L$ starting
+at $1$, then one block of length $K\ge L$. Every prime counted in $Z$
+is at most $K+(r-1)L$. Thus
+\[
+ \log Z\le\theta(K+rL)-\theta(K/2)=(1/2+o(1))K.
+\]
+This proves the assertion even with the disjointness condition and
+completes the proof of Theorem~\ref{t}.
+
+\section{Formal verification}
+
+The proof in Lean 4.36.0 uses the following chain of files.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Content\\
+\midrule
+\texttt{BlockWitness} & Lemma~\ref{capture} and \eqref{div}\\
+\texttt{BlockWeight} & Lemma~\ref{short} and the covering estimate\\
+\texttt{BlockControl} & Inequality \eqref{estimate} and the bound on $L\log B$\\
+\texttt{BlockPrimes} & The final interval of primes\\
+\texttt{SharpRadical} & Inequality \eqref{scale} and Theorem~\ref{t}, parts 1 and 3\\
+\texttt{RadicalSharpness} & Theorem~\ref{t}, part 2\\
+\texttt{HighPowers} & Corollary~\ref{c}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two prime number theorem inputs are Mathlib's
+\texttt{Nat.tendsto\_log\_lcmUpto\_div\_atTop} and
+\texttt{Chebyshev.tendsto\_theta\_div\_atTop}. They and the short-block
+estimate are proved dependencies. The eight audited declarations report only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+under \texttt{\#print axioms}. No numerical search enters the result.
+No practical bound for the threshold on $K$ is claimed.
+
+\section*{Acknowledgements}
+OpenAI Codex was used as a research, proof, formalization and writing tool.
+
+\begin{thebibliography}{9}
+\bibitem{A} I.~R. Andrei. \emph{Uniform radical bounds for growing blocks
+of an arithmetic progression}, companion Lean development,
+\texttt{Catalogue.lean}, December 2026.
+
+\bibitem{B} T.~F. Bloom. \href{https://www.erdosproblems.com/930}{Erd\H os
+problem 930}. See also \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/930.lean}{Formal Conjectures, problem 930}.
+
+\bibitem{E} P. Erd\H os.
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf\#page=4}{Problems and
+results on number theoretic properties of consecutive integers and
+related questions}. \emph{Proceedings of the Fifth Manitoba Conference on
+Numerical Mathematics} (1976), 25--44.
+
+\bibitem{ES} P. Erd\H os and J.~L. Selfridge.
+The product of consecutive integers is never a power.
+\emph{Illinois J. Math.} \textbf{19} (1975), 292--301.
+
+\bibitem{H} S. H\o ystad.
+\href{https://github.com/saasom/erdos-367-part-i/blob/ca2c2781a5521dee10a441b05ef5a468542f0773/Erdos367Challenge.lean}{Erd\H os 367(i) and radicals of consecutive products}, Lean file, 2026.
+
+\bibitem{L} Erd\H os Library.
+\href{https://erdosproblems.ai/wiki/problems/arithmetic_functions/E0367}{Problem 367}, including P. Liu's bound for fixed orders and lengths.
+
+\bibitem{S} L. Sernau with Claude.
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{abc, Riemann, Vojta and related theorems, in Lean 4}, revision \texttt{6b1a33c}.
+
+\bibitem{Sk} M. Ska\l ba.
+\href{https://doi.org/10.4064/cm98-1-1}{Products of disjoint blocks of consecutive integers which are powers}.
+\emph{Colloq. Math.} \textbf{98} (2003), 1--3.
+Also \href{https://doi.org/10.1142/S1793042118501749}{Products of disjoint blocks of integers being high powers}.
+\emph{Int. J. Number Theory} \textbf{15} (2019), 85--88.
+\end{thebibliography}
+\end{document}

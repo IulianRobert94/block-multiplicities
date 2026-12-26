@@ -1,0 +1,58 @@
+HighBlocks.radical_scale {r L : ℕ} (hL : 12 * r < L) {δ : ℝ} (hδ : 0 < δ) :
+  ∀ᶠ (K : ℕ) in Filter.atTop,
+    ∀ (a b : Fin r → ℕ),
+      (∀ (i : Fin r), L ≤ b i) →
+        (∀ (i : Fin r), b i ≤ K) →
+          (∃ i, b i = K) →
+            ((↑L - 12 * ↑r) * (1 / 2 - δ) - 60 * ↑r) * ↑K <
+              ↑L * Real.log ↑(HighBlocks.shortRad r K (HighBlocks.total a b))
+HighBlocks.large_rare_primes (r : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ L,
+    ∀ (a b : Fin r → ℕ),
+      (∀ (i : Fin r), L ≤ b i) →
+        ∀ (K : ℕ),
+          (∀ (i : Fin r), b i ≤ K) →
+            (∃ i, b i = K) → (1 / 2 - ε) * ↑K < Real.log ↑(HighBlocks.shortRad r K (HighBlocks.total a b))
+HighBlocks.radical_linear (r : ℕ) (hr : 0 < r) :
+  ∀ᶠ (K : ℕ) in Filter.atTop,
+    ∀ (a b : Fin r → ℕ),
+      (∀ (i : Fin r), 256 * r ≤ b i) →
+        (∀ (i : Fin r), b i ≤ K) → (∃ i, b i = K) → ↑K / 5 < Real.log ↑(HighBlocks.shortRad r K (HighBlocks.total a b))
+HighBlocks.long_blocks (r : ℕ) (hr : 0 < r) :
+  ∃ T,
+    ∀ (a b : Fin r → ℕ),
+      (∀ (i : Fin r), 256 * r ≤ b i) →
+        (∃ i, T ≤ b i) → ∃ p, Nat.Prime p ∧ p ∣ HighBlocks.total a b ∧ (HighBlocks.total a b).factorization p ≤ r
+HighBlocks.long_intervals (r : ℕ) (hr : 0 < r) :
+  ∃ k,
+    ∀ (I₁ I₂ : Fin r → ℕ),
+      (∀ (i : Fin r), 0 < I₁ i ∧ I₁ i + k ≤ I₂ i + 1) →
+        ∃ p,
+          Nat.Prime p ∧
+            p ∣ ∏ i, ∏ m ∈ Finset.Icc (I₁ i) (I₂ i), m ∧ (∏ i, ∏ m ∈ Finset.Icc (I₁ i) (I₂ i), m).factorization p ≤ r
+HighBlocks.high_powers (r : ℕ) (hr : 0 < r) :
+  ∃ k,
+    ∀ (I₁ I₂ : Fin r → ℕ),
+      (∀ (i : Fin r), 0 < I₁ i ∧ I₁ i + k ≤ I₂ i + 1) →
+        ∀ (e : ℕ), r < e → ∀ (w : ℕ), ∏ i, ∏ m ∈ Finset.Icc (I₁ i) (I₂ i), m ≠ w ^ e
+HighBlocks.two_blocks :
+  ∃ k,
+    ∀ (I₁ I₂ : Fin 2 → ℕ),
+      (∀ (i : Fin 2), 0 < I₁ i ∧ I₁ i + k ≤ I₂ i + 1) →
+        ∀ (e : ℕ), 2 < e → ∀ (w : ℕ), ∏ i, ∏ m ∈ Finset.Icc (I₁ i) (I₂ i), m ≠ w ^ e
+HighBlocks.sharp_even_disjoint (r : ℕ) (hr : 0 < r) (L : ℕ) (hL : 0 < L) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (K : ℕ) in Filter.atTop,
+    ∃ a b,
+      (∀ (i : Fin r), 0 < b i ∧ L ≤ b i) ∧
+        (∀ (i : Fin r), b i ≤ K) ∧
+          (∃ i, b i = K) ∧
+            (∀ (i j : Fin r), i < j → a i + b i ≤ a j) ∧
+              Real.log ↑(HighBlocks.shortRad r K (HighBlocks.total a b)) < (1 / 2 + ε) * ↑K
+'HighBlocks.radical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.large_rare_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.radical_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.long_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.long_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.high_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighBlocks.sharp_even_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
